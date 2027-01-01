@@ -6,26 +6,31 @@ env:
   NSCD_NO_TELEMETRY: '1'
   DO_NOT_TRACK: '1'
 jobs:
-  pairing:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-latest
-            shell: pwsh
-          - os: windows-latest
-            shell: powershell
-    runs-on: ${{ matrix.os }}
+  linux-pairing:
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: python -m pip install pillow
       - name: Run companion pairing suite
-        shell: ${{ matrix.shell }}
+        shell: pwsh
+        run: ./tests/Test-CompanionPairing.ps1
+  windows-pairing:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pillow
+      - name: Run companion pairing suite
+        shell: powershell
         run: ./tests/Test-CompanionPairing.ps1
