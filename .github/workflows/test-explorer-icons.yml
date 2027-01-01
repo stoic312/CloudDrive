@@ -1,0 +1,15 @@
+name: Verify Explorer provider icons
+on: [push]
+permissions:
+  contents: read
+jobs:
+  explorer-icons:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Run isolated Explorer integration suite
+        shell: powershell
+        run: ./tests/Test-ExplorerIntegration.ps1
