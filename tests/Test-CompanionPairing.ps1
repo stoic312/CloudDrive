@@ -59,7 +59,18 @@ try {
                 Assert-True (@(Get-ChildItem -LiteralPath $qrTemp -Force).Count -eq 0) 'Temporary payload cleaned after encoder failure'
             } finally {
                 foreach ($name in @('TEMP', 'TMP', 'TMPDIR')) {
-                    [Environment]::SetEnvironmentVariable($name, $savedTemp[$name], 'Process')
+                    if ($null -eq $savedTemp[$name]) {
+                        Remove-Item -LiteralPath "Env:$name" -ErrorAction SilentlyContinue
+                    } else {
+                        [Environment]::SetEnvironmentVariable($name, $savedTemp[$name], 'Process')
+                    }
+                }
+            }
+            foreach ($name in @('TEMP', 'TMP', 'TMPDIR')) {
+                if ($null -eq $savedTemp[$name]) {
+                    Assert-True (-not (Test-Path -LiteralPath "Env:$name")) "$name remains absent after QR test"
+                } else {
+                    Assert-True ([Environment]::GetEnvironmentVariable($name, 'Process') -ceq $savedTemp[$name]) "$name restored after QR test"
                 }
             }
         } else {
