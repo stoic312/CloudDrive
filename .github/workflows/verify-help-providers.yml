@@ -1,0 +1,10 @@
+name: Verify Desktop Help providers
+on: push
+jobs:
+  help-providers:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run registered Help regression
+        shell: powershell
+        run: ./tests/Run-AllTests.ps1 -Filter '*DesktopHelpProviders*'
