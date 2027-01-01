@@ -1,0 +1,26 @@
+name: Verify mobile contributor setup
+on: [push]
+permissions:
+  contents: read
+env:
+  NSCD_NO_TELEMETRY: '1'
+  DO_NOT_TRACK: '1'
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci --legacy-peer-deps
+      - run: npx tsc --noEmit
+      - run: npx jest --ci
