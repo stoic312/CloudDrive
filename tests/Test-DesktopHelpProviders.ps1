@@ -9,16 +9,16 @@ if (@($bytes | Where-Object { $_ -gt 127 }).Count -ne 0) {
 $tokens = $null
 $errors = $null
 $ast = [System.Management.Automation.Language.Parser]::ParseFile($path, [ref]$tokens, [ref]$errors)
-if ($errors.Count -ne 0) {
+if (@($errors).Count -ne 0) {
     throw "NSCloudDrive.ps1 contains parse errors: $errors"
 }
-$cards = $ast.FindAll({
+$cards = @($ast.FindAll({
     param($node)
     $node -is [System.Management.Automation.Language.CommandAst] -and
     $node.GetCommandName() -eq 'New-HelpSectionCard' -and
     $node.CommandElements.Count -ge 3 -and
     $node.CommandElements[1].Extent.Text -eq "'Supported Providers & Capabilities'"
-}, $true)
+}, $true))
 if ($cards.Count -ne 1) {
     throw 'Expected exactly one Supported Providers & Capabilities card.'
 }
