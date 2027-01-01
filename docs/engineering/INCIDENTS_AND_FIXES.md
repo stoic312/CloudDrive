@@ -1481,3 +1481,8 @@ Desktop preference saves rewrote the account list captured at application startu
   - `src/NSCloudDrive.ps1`: Collapsed-by-default Disks `Update Available` banner (`Update Now`, `Release Notes`, `Later`), Options Row 7 (`AutoCheckUpdates` toggle + `Check for Updates` + `Star on GitHub`), subtle dismissible Disks bottom bar (`DismissedStarPrompt`), refreshed About card, and theme switcher updates (0 raw non-ASCII bytes).
   - `src/cli/nsclouddrive.ps1`: Added `nsclouddrive update` command and quiet startup/24h update notice in `Start-CliDaemon`.
   - `tests/Test-UpdateChecker.ps1`: Added regression suite covering defaults, semver, host allowlist, env overrides, 12h cooldown, offline graceful failure, SHA-256 mismatch rejection, Zip-Slip defense, staged apply script execution, structural checks, and 7-bit ASCII compliance. Registered as #57 in `tests/Run-AllTests.ps1`.
+
+
+## GitHub #45: Cross-platform pairing QR temporary files (2027-01-01)
+
+- Resolve the temporary directory through .NET instead of relying on the Windows-only TEMP variable. Regression coverage uses the real QR encoder, verifies the PNG signature, and checks cleanup after success and failure with TEMP unset. Independent review approved. Targeted companion pairing suite: Linux 22 assertions, Windows 23 assertions, both passing in [CI](https://github.com/stoic312/CloudDrive/actions/runs/53169782306). Physical companion pairing was not tested.
