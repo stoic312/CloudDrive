@@ -1,0 +1,25 @@
+name: Verify pairing environment restoration
+on: push
+jobs:
+  linux-pairing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pillow
+      - name: Test with all three variables absent
+        shell: bash
+        run: env -u TEMP -u TMP -u TMPDIR pwsh -NoProfile -File ./tests/Test-CompanionPairing.ps1
+  windows-pairing:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pillow
+      - name: Verify Windows pairing test
+        shell: powershell
+        run: ./tests/Test-CompanionPairing.ps1
