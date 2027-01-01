@@ -1,0 +1,10 @@
+name: Verify Desktop Help providers
+on: push
+jobs:
+  help-providers:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check provider help and source encoding
+        shell: powershell
+        run: ./tests/Test-DesktopHelpProviders.ps1
